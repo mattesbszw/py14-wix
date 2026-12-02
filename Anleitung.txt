@@ -1,0 +1,4 @@
+Dies ist eine Textdatei mit der Anleitung zum Programm.
+
+Das Programm muss einfach ausgeführt werden.
+

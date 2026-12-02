@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+    <Package Name="MeineApp"
+             Manufacturer="Musterfirma"
+             Version="1.0.0"
+             UpgradeCode="8D635D25-17E3-4DF7-89BA-1A1EA8100DD2"
+             Scope="perUserOrMachine">
+
+        <MajorUpgrade
+            DowngradeErrorMessage="Eine neuere Version ist bereits installiert." />
+
+        <MediaTemplate EmbedCab="yes" />
+
+        <!-- Installationsverzeichnisse -->
+
+        <StandardDirectory Id="ProgramFilesFolder">
+
+            <Directory Id="APPLICATIONFOLDER" Name="MeineApp">
+
+                <Component Id="Hauptprogramm" Guid="*">
+                    <File Source="Programm\MeineApp.exe" />
+                </Component>
+
+                <Directory Id="EXTRASFOLDER" Name="Extras">
+
+                    <Component Id="Anleitung" Guid="*">
+                        <File Source="Programm\Extras\Anleitung.txt" />
+                    </Component>
+
+                    <Component Id="Beispiele" Guid="*">
+                        <File Source="Programm\Extras\Beispiele.txt" />
+                    </Component>
+
+                </Directory>
+
+            </Directory>
+
+        </StandardDirectory>
+
+        <!-- Verpflichtender Programmteil -->
+
+        <Feature Id="MainFeature"
+                 Title="Hauptprogramm"
+                 Level="1"
+                 AllowAbsent="no"
+                 AllowAdvertise="no">
+
+            <ComponentRef Id="Hauptprogramm" />
+
+        </Feature>
+
+        <!-- Optionaler Programmteil -->
+
+        <Feature Id="ExtrasFeature"
+                 Title="Zusatzdateien"
+                 Level="2"
+                 AllowAbsent="yes"
+                 AllowAdvertise="no">
+
+            <ComponentRef Id="Anleitung" />
+            <ComponentRef Id="Beispiele" />
+
+        </Feature>
+
+        <!-- Grafischer Installationsassistent -->
+
+        <Property Id="ApplicationFolderName"
+                  Value="MeineApp" />
+
+        <Property Id="WixAppFolder"
+                  Value="WixPerUserFolder" />
+
+        <Property Id="INSTALLLEVEL"
+                  Value="1" />
+
+        <ui:WixUI Id="WixUI_Advanced"
+                  InstallDirectory="APPLICATIONFOLDER" />
+
+    </Package>
+</Wix>
+

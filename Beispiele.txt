@@ -1,0 +1,9 @@
+MeineApp.py liefert folgende Daten:
+
+Systeminformationen
+-------------------
+Betriebssystem: Darwin
+Computername: iMac2020.fritz.box
+Architektur: x86_64
+
+
