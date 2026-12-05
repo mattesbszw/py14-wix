@@ -1,0 +1,13 @@
+<Project Sdk="WixToolset.Sdk/7.0.1">
+
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <OutputName>MeineApp</OutputName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext"
+                      Version="7.0.1" />
+  </ItemGroup>
+
+</Project>

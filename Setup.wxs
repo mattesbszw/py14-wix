@@ -76,8 +76,7 @@
         <Property Id="INSTALLLEVEL"
                   Value="1" />
 
-        <ui:WixUI Id="WixUI_Advanced"
-                  InstallDirectory="APPLICATIONFOLDER" />
+        <ui:WixUI Id="WixUI_Advanced" />
 
     </Package>
 </Wix>
